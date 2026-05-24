@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts Database</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        button {
+            display: block;
+            margin: 25px auto;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0077cc;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Contacts Database</h1>
+
+    <p>Select a slot number to view a contact name.</p>
+
+    <table>
+        <tr>
+            <th>Slot #</th>
+            <th>Number</th>
+        </tr>
+
+        <tr>
+            <td>0</td>
+            <td id="slot0"></td>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td id="slot1"></td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td id="slot2"></td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td id="slot3"></td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td id="slot4"></td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td id="slot5"></td>
+        </tr>
+    </table>
+
+    <button onclick="searchContacts()">Search Contacts</button>
+
+</div>
+
+<script>
+
+    let contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+
+    document.getElementById("slot0").innerHTML = contacts[0];
+    document.getElementById("slot1").innerHTML = contacts[1];
+    document.getElementById("slot2").innerHTML = contacts[2];
+    document.getElementById("slot3").innerHTML = contacts[3];
+    document.getElementById("slot4").innerHTML = contacts[4];
+    document.getElementById("slot5").innerHTML = contacts[5];
+
+    function searchContacts() {
+
+        let playAgain = "yes";
+
+        while (playAgain === "yes") {
+
+            let userSlot = parseInt(prompt("Please enter a slot number between 0 and 5."));
+
+            let counter = 0;
+            let found = false;
+
+            while (counter < contacts.length) {
+
+                if (userSlot === counter) {
+                    alert("You selected " + contacts[counter] + ".");
+                    found = true;
+                }
+
+                counter++;
+            }
+
+            if (found === false) {
+                alert("That contact was not found. Please try again.");
+            }
+
+            playAgain = prompt("Would you like to search for another contact? Type yes or no.");
+
+            playAgain = playAgain.toLowerCase();
+        }
+
+        alert("Thanks for using the Contacts Database!");
+    }
+
+</script>
+
+</body>
+</html>
